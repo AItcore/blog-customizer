@@ -34,7 +34,7 @@ export const ArticleParamsForm = ({
 }: ArticleParamsFormProps): React.JSX.Element => {
   const [isOpen, setIsOpen] = useState(false);
   const [formState, setFormState] = useState<ArticleStateType>(currentArticleState);
-  const sidebarRef = useRef<HTMLDivElement | null>(null);
+  const paramsFormRef = useRef<HTMLDivElement | null>(null);
 
   const handleClose = useCallback(() => {
     setIsOpen(false);
@@ -42,7 +42,7 @@ export const ArticleParamsForm = ({
 
   useOutsideClickClose({
     isOpen,
-    rootRef: sidebarRef,
+    rootRef: paramsFormRef,
     onClose: handleClose,
   });
 
@@ -69,7 +69,7 @@ export const ArticleParamsForm = ({
   };
 
   return (
-    <div ref={sidebarRef}>
+    <div ref={paramsFormRef}>
       <ArrowButton isOpen={isOpen} onClick={handleToggle} />
       <aside
         className={clsx(styles.container, {
