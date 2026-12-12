@@ -32,22 +32,22 @@ export const ArticleParamsForm = ({
   currentArticleState,
   onApply,
 }: ArticleParamsFormProps): React.JSX.Element => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [formState, setFormState] = useState<ArticleStateType>(currentArticleState);
   const paramsFormRef = useRef<HTMLDivElement | null>(null);
 
   const handleClose = useCallback(() => {
-    setIsOpen(false);
+    setIsSidebarOpen(false);
   }, []);
 
   useOutsideClickClose({
-    isOpen,
+    isOpen: isSidebarOpen,
     rootRef: paramsFormRef,
     onClose: handleClose,
   });
 
   const handleToggle = (): void => {
-    setIsOpen((prev) => !prev);
+    setIsSidebarOpen((prev) => !prev);
   };
 
   const handleChange = (
@@ -70,13 +70,13 @@ export const ArticleParamsForm = ({
 
   return (
     <div ref={paramsFormRef}>
-      <ArrowButton isOpen={isOpen} onClick={handleToggle} />
+      <ArrowButton isOpen={isSidebarOpen} onClick={handleToggle} />
       <aside
         className={clsx(styles.container, {
-          [styles.container_open]: isOpen,
+          [styles.container_open]: isSidebarOpen,
         })}
       >
-        <form className={styles.form} onSubmit={handleSubmit}>
+        <form className={styles.form} onSubmit={handleSubmit} onReset={handleReset}>
           <Text as="h2" size={31} weight={800} uppercase>
             Задайте параметры
           </Text>
@@ -113,12 +113,7 @@ export const ArticleParamsForm = ({
             onChange={handleChange('contentWidth')}
           />
           <div className={styles.bottomContainer}>
-            <Button
-              title="Сбросить"
-              htmlType="reset"
-              type="clear"
-              onClick={handleReset}
-            />
+            <Button title="Сбросить" htmlType="reset" type="clear" />
             <Button title="Применить" htmlType="submit" type="apply" />
           </div>
         </form>
