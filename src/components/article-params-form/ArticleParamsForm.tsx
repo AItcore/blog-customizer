@@ -1,3 +1,4 @@
+import { useOutsideClickClose } from '@/hooks/useOutsideClickClose';
 import { clsx } from 'clsx';
 import { useState, useRef, useCallback, type FormEvent } from 'react';
 import {
@@ -16,8 +17,6 @@ import { RadioGroup } from 'src/ui/radio-group';
 import { Select } from 'src/ui/select';
 import { Separator } from 'src/ui/separator';
 import { Text } from 'src/ui/text';
-
-import { useOutsideClickClose } from './hooks/useOutsideClickClose';
 
 import type React from 'react';
 
